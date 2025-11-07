@@ -1,0 +1,667 @@
+/* ========== الأساسيات ========== */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.neon-section {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  z-index: 1;
+}
+
+/* ========== حاوية الدائرة ========== */
+.circle-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; /* تقليل حجم الحاوية */
+  height: 700px;
+  pointer-events: none;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 50px rgba(0, 200, 255, 0.7));
+}
+
+.circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: visible;
+  animation: rotate 60s linear infinite; /* تقليل سرعة الدوران */
+}
+
+.circle-segments {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: rotate(-90deg);
+}
+
+.circle-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    rgba(0, 255, 255, 0.05) 0%, 
+    rgba(0, 200, 255, 0.03) 30%, 
+    transparent 70%);
+  filter: blur(30px);
+  animation: pulse 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+.circle-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0ff;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+  z-index: 2;
+  opacity: 0.8;
+}
+
+/* أنماط الشرائح الثابتة */
+.segment {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 50%;
+  height: 2px;
+  background: #0ff;
+  border-radius: 2px;
+  opacity: 0.3;
+  transition: all 0.5s ease-out;
+  pointer-events: none;
+  will-change: opacity, box-shadow, transform;
+  backface-visibility: hidden;
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+/* تأثير التوهج للشرائح النشطة */
+/* تأثير التوهج الأساسي للشريحة النشطة */
+.segment.active {
+  opacity: 1 !important;
+  box-shadow: 
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #0ff !important;
+  background: #0ff !important;
+  transform: scale(1.1);
+  z-index: 10;
+  transition: all 0.2s ease-out;
+}
+
+/* تأثير التوهج الخفيف للشرائح المجاورة */
+.segment.glow-fade {
+  opacity: 0.7 !important;
+  box-shadow: 0 0 5px #0ff, 0 0 10px #0ff !important;
+  background: #0ff !important;
+  transform: scale(1.05);
+  z-index: 5;
+  transition: all 0.3s ease-out;
+}
+
+/* Form Styling */
+.form {
+  width: 100%;
+  max-width: 300px;
+  padding: 2rem 1.8rem;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  transform: scale(1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form h2 {
+  color: #0ff;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  letter-spacing: 0.5px;
+  margin-top: -0.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form input[type="text"],
+.form input[type="password"] {
+  width: 100%;
+  padding: 9px 35px 9px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+/* Valid state */
+input.valid {
+  border-color: #4CAF50 !important;
+  box-shadow: 0 0 0 1px #4CAF50 !important;
+}
+
+/* Invalid state */
+input.invalid {
+  border-color: #f44336 !important;
+  box-shadow: 0 0 0 1px #f44336 !important;
+}
+
+/* Validation icon */
+.validation-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.validation-icon.valid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234CAF50'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.validation-icon.invalid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f44336'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.form input[type="text"]:focus,
+.form input[type="password"]:focus {
+  outline: none;
+  border-color: #0ff;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.25);
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.form input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+}
+
+.error-message {
+  color: #ff2a2a;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+  display: none;
+  text-align: left;
+  font-weight: 500;
+  text-shadow: 0 0 4px rgba(255, 42, 42, 0.4);
+  transition: all 0.3s ease;
+  position: absolute;
+  top: -35px;
+  left: 0;
+  right: 0;
+  background: rgba(20, 20, 20, 0.9);
+  padding: 8px 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.error-message::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 15px;
+  width: 12px;
+  height: 12px;
+  background: rgba(20, 20, 20, 0.9);
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.error-message.hide {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 1.5rem;
+}
+
+button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Button (Login) */
+button.main {
+  background: linear-gradient(135deg, #00ffff 0%, #00bcd4 100%);
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+  margin: 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00bcd4 0%, #00ffff 100%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+button.main:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.35);
+}
+
+button.main:hover::before {
+  opacity: 1;
+}
+
+button.main:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.25);
+}
+
+/* Secondary Button (Sign Up) */
+button.secondary {
+  background: transparent;
+  color: #0ff;
+  border: 2px solid #0ff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button.secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: rgba(0, 255, 255, 0.1);
+  transition: width 0.4s ease;
+  z-index: -1;
+}
+
+button.secondary:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+button.secondary:hover::before {
+  width: 100%;
+}
+
+button.secondary:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.1);
+}
+
+/* Link Button (Forgot Password) */
+button.link {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 0.25rem 0;
+  text-transform: none;
+  letter-spacing: 0;
+  height: auto;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button.link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: 6px;
+  left: 50%;
+  background-color: #0ff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+button.link:hover {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+button.link:hover::after {
+  width: 80%;
+}
+
+/* Guest Button */
+button.guest {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem 0 0;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+button.guest::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  z-index: -1;
+}
+
+button.guest:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+button.guest:hover::before {
+  transform: translateX(100%);
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.9;
+    filter: 
+      drop-shadow(0 0 5px #0ff)
+      drop-shadow(0 0 10px #0ff)
+      drop-shadow(0 0 15px #0ff)
+      brightness(2.5) 
+      contrast(2);
+  }
+  to {
+    opacity: 1;
+    filter: 
+      drop-shadow(0 0 10px #0ff)
+      drop-shadow(0 0 20px #0ff)
+      drop-shadow(0 0 30px #0ff)
+      brightness(3) 
+      contrast(2.5);
+  }
+}
+
+/* تأثير شعاع الضوء المتحرك */
+.light-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 350px;
+  background: linear-gradient(to bottom, 
+    transparent 0%, 
+    rgba(0, 255, 255, 0.9) 5%,
+    rgba(0, 255, 255, 1) 50%,
+    rgba(0, 255, 255, 0.9) 95%,
+    transparent 100%
+  );
+  transform-origin: 0 0;
+  filter: blur(2px) drop-shadow(0 0 8px #0ff);
+  opacity: 0;
+  animation: beamPulse 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes beamPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ========== الحركات ========== */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.5; 
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes segmentPulse {
+  0%, 100% { 
+    opacity: 0.7;
+    height: 2px;
+    box-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  }
+  50% { 
+    opacity: 1;
+    height: 4px;
+    box-shadow: 0 0 15px #0ff, 0 0 30px #0ff, 0 0 50px #0ff;
+  }
+}
+
+/* ========== نموذج تسجيل الدخول ========== */
+.form {
+  position: relative;
+  background: rgba(10, 25, 35, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+  padding: 50px 60px;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  width: 380px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.form h2 {
+  color: #0ff;
+  margin-bottom: 20px;
+  font-size: 26px;
+  text-shadow: 0 0 20px #0ff;
+}
+
+/* ========== الحقول ========== */
+.form input[type="text"],
+.form input[type="password"] {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  background: rgba(0, 15, 25, 0.7);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.form input:focus {
+  border-color: #0ff;
+  box-shadow: 0 0 20px rgba(0,255,255,0.5);
+}
+
+/* ========== الأزرار ========== */
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  border: none;
+  outline: none;
+}
+
+button.main {
+  background: #0ff;
+  color: #000;
+  box-shadow: 0 0 20px #0ff;
+}
+button.main:hover {
+  background: #00cccc;
+  box-shadow: 0 0 40px #0ff;
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid #0ff;
+  color: #0ff;
+}
+button.secondary:hover {
+  background: rgba(0,255,255,0.1);
+}
+
+button.link {
+  background: none;
+  color: #0ff;
+  text-decoration: underline;
+}
+
+button.guest {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #0ff;
+  color: #0ff;
+}
+button.guest:hover {
+  background: rgba(0,255,255,0.1);
+}
+
+/* توهج إضافي للقسم بالكامل */
+.neon-section::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(0,255,255,0.1), transparent 70%);
+  filter: blur(100px);
+  z-index: 0;
+}

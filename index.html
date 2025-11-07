@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <section class="neon-section">
+    <div class="circle-container">
+      <div class="circle">
+        <div class="circle-segments"></div>
+        <div class="circle-glow"></div>
+        <div class="circle-center"></div>
+      </div>
+    </div>
+    <form id="login-form" class="form">
+      <h2>Login</h2>
+      
+      <div class="form-group">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Name"
+            autocomplete="off"
+            autocapitalize="words"
+            required
+          >
+          <span class="validation-icon" id="name-icon"></span>
+        </div>
+        <div id="name-error" class="error-message"></div>
+      </div>
+      
+      <div class="form-group">
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Password"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="main">Login</button>
+        <button type="button" class="secondary">Sign Up</button>
+        <button type="button" class="link">Forgot Password?</button>
+        <button type="button" class="guest">Continue as Guest</button>
+      </div>
+    </form>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
